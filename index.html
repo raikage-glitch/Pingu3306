@@ -1,0 +1,194 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinguim3306 — Recrutamento</title>
+  <style>
+    :root{--bg:#030405;--panel:#06110d;--neon:#00ff70;--muted:rgba(0,255,112,0.08);--glass:rgba(255,255,255,0.03);} 
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 10% 10%, #071218 0%, var(--bg) 40%);color:#d7fbe0}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:900px;max-width:95%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(0,255,112,0.06);backdrop-filter:blur(6px);padding:36px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.7);position:relative;overflow:hidden}
+    .watermark{position:absolute;right:-120px;bottom:-40px;font-size:220px;font-weight:900;color:rgba(0,255,112,0.03);transform:rotate(-18deg);pointer-events:none}
+    header{display:flex;gap:18px;align-items:center}
+    .logo{width:96px;height:96px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    h1{margin:0;font-size:28px;letter-spacing:1px}
+    p.lead{color:rgba(215,251,224,0.9);opacity:0.95}.svg-peng{width:72px;height:72px}
+.intro{margin-top:22px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:transparent;border:1px solid var(--neon);color:var(--neon);cursor:pointer;font-weight:600}
+.btn:hover{box-shadow:0 0 18px rgba(0,255,112,0.08)}
+
+.stage{display:none;flex-direction:column;gap:18px;margin-top:20px}
+.stage.active{display:flex}
+.question{font-size:20px}
+.input{display:flex;gap:10px}
+input[type=text]{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;font-size:16px}
+.hint{font-size:13px;color:rgba(215,251,224,0.6)}
+.status{height:26px}
+.progress{height:8px;background:rgba(255,255,255,0.03);border-radius:6px;overflow:hidden}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,#00ff70,#00b38a);width:0%}
+
+.shake{animation:shake .6s}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+
+.final{font-size:20px;line-height:1.5}
+footer{margin-top:18px;font-size:12px;color:rgba(215,251,224,0.4)}
+
+@media (max-width:640px){.card{padding:20px}.watermark{display:none}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main">
+      <div class="watermark">Pinguim3306</div>
+      <!-- Pista oculta: a resposta da pergunta 1 está codificada em ROT13 e Base64 abaixo. Decifre para descobrir. -->
+      <div id="hidden-clues" style="position:absolute;left:-9999px;top:auto;visibility:hidden" 
+           data-rot13="WT.Pensgnab" data-base64="SkcuQ3JhZnRhbm8=">hidden</div>
+      <header>
+        <div class="logo" aria-hidden="true">
+          <!-- SVG Pinguim simples. Troque por imagem real se quiser -->
+          <svg class="svg-peng" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#dfffe8"/><stop offset="1" stop-color="#00ff70"/></linearGradient>
+            </defs>
+            <ellipse cx="32" cy="42" rx="16" ry="8" fill="rgba(0,0,0,0.15)"/>
+            <g transform="translate(6,6)">
+              <ellipse cx="26" cy="26" rx="12" ry="16" fill="#071217" stroke="url(#g)" stroke-width="1"/>
+              <ellipse cx="26" cy="26" rx="7" ry="10" fill="#fff"/>
+              <circle cx="24" cy="22" r="1.2" fill="#071217"/>
+              <circle cx="28" cy="22" r="1.2" fill="#071217"/>
+              <path d="M26 28c-2 0-3 2-3 3v1h6v-1c0-1-1-3-3-3z" fill="#ffcf00"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1>Pinguim3306</h1>
+          <p class="lead">Somos uma organização secreta de pinguins. A verdade está aqui — apenas os fortes chegarão ao fim.</p>
+        </div>
+      </header><section id="intro" class="intro">
+    <p>Antes de entrar no labirinto: cada acerto desbloqueia a próxima etapa. Você terá pistas sutis, mas somente os que decifram a lógica avançam. Está preparado?</p>
+    <div style="margin-top:14px">
+      <button class="btn" id="startBtn">Entrar na organização</button>
+    <p style="margin-top:26px; font-size:14px; font-weight:700; text-shadow:0 0 8px rgba(255,0,0,0.8); color:rgb(255,0,0);">Criado por <span style='color:rgb(0,255,0); text-shadow:0 0 8px rgba(0,255,0,0.8);'>Ornot</span> & <span style='color:rgb(0,128,255); text-shadow:0 0 8px rgba(0,128,255,0.8);'>ChatGPT</span></p>
+    </div>
+  </section>
+
+  <!-- Stages (10 perguntas) -->
+  <div id="stages"></div>
+
+  <section id="finalScreen" class="stage">
+    <div class="final">
+      <h2>Parabéns, recruta.</h2>
+      <p>Você decifrou todas as dez chaves. Mas isso… isso foi apenas o prelúdio. Um filtro. Um sussurro entre as frestas do gelo.</p>
+      <p>A Organização de Pinguins não busca inteligência comum — buscamos aqueles que percebem o que está por trás do óbvio, aqueles que ouvem o que não é dito, aqueles que enxergam nas sombras brancas.</p>
+      <p>Se realmente deseja entrar, terá de provar que é mais do que alguém que responde perguntas. Precisa ser alguém que lê o próprio vazio.</p>
+      <p style="margin-top:18px; font-weight:600; color:var(--neon);">— Pinguim3306</p>
+    </div>
+  </section>
+
+  <div style="margin-top:18px" class="progress" aria-hidden>
+    <i id="bar" style="width:0%"></i>
+  </div>
+  <div class="status" id="status"></div>
+  <footer>Marca d'água: Pinguim3306 — inspirado em mistério e criptografia. Não somos Cicada3306, somos pinguins.</footer>
+</div>
+
+  </div>  <script>
+    // Configurações do jogo: edite as perguntas e respostas aqui.
+    const qa = [
+      {q: "1) Decifre o enigma oculto: a resposta está escondida em algum lugar desta página.", a: "jg.craftano"},
+      {q: "2) Encontre a palavra oculta: P1N2G3U4I5M — some os números e responda o total.", a: "15"},
+      {q: "3) A imagem mental: três pinguins formam um triângulo perfeito. Quantos ângulos somados?", a: "180"},
+      {q: "4) Mensagem escondida no texto: 'O FRIO REGE TUDO'. Pegue apenas as letras ímpares.", a: "fiorgtdd"},
+      {q: "5) Base64: VmVyZGFkZQ== — decodifique.", a: "verdade"},
+      {q: "6) Código binário: 01110000 01101001 01101110 01100111 01110101 01101001 01101101 — converta.", a: "pinguim"},
+      {q: "7) A charada: 'Tenho asas mas não voo. Caminho como um cavaleiro do gelo.' Quem sou?", a: "pinguim"},
+      {q: "8) Sequência: 2, 4, 8, 16, ?", a: "32"},
+      {q: "9) Cifra A1Z26: 22-5-18-4-1-4-5", a: "verdade"},
+      {q: "10) Última chave: escreva a palavra 'verdade' invertida.", a: "edadrev"}
+    ];
+
+    const stagesEl = document.getElementById('stages');
+    const status = document.getElementById('status');
+    const bar = document.getElementById('bar');
+
+    // Cria dinamicamente as 10 páginas
+    qa.forEach((item, idx) => {
+      const s = document.createElement('section');
+      s.className = 'stage';
+      s.id = 'stage-'+(idx+1);
+      s.innerHTML = `
+        <div>
+          <h2>Pergunta ${idx+1} de ${qa.length}</h2>
+          <div class="question">${item.q}</div>
+          <div class="input" style="margin-top:10px">
+            <input type="text" aria-label="resposta" id="inp-${idx}" placeholder="Sua resposta..." />
+            <button class="btn" data-idx="${idx}">Enviar</button>
+          </div>
+          <div class="hint">Dica: pense como um pinguim.</div>
+        </div>
+      `;
+      stagesEl.appendChild(s);
+    });
+
+    // Verifica progresso salvo
+    let progress = parseInt(localStorage.getItem('pinguim_progress')||'0',10);
+
+    function showStage(n){
+      document.querySelectorAll('.stage').forEach(el=>el.classList.remove('active'));
+      if(n===0){document.getElementById('intro').style.display='block';} else {document.getElementById('intro').style.display='none';}
+      if(n>0 && n<=qa.length){document.getElementById('stage-'+n).classList.add('active');}
+      if(n>qa.length){document.getElementById('finalScreen').classList.add('active');}
+      bar.style.width = Math.round((Math.min(n,qa.length)/qa.length)*100)+'%';
+      status.textContent = n>0 && n<=qa.length ? `Etapa ${n} — decifre e avance` : '';
+    }
+
+    // Start
+    document.getElementById('startBtn').addEventListener('click',()=>{
+      progress = Math.max(1,progress||1);
+      showStage(progress);
+    });
+
+    // Enviar resposta
+    document.addEventListener('click', e=>{
+      if(e.target.matches('button[data-idx]')){
+        const idx = Number(e.target.dataset.idx);
+        const inp = document.getElementById('inp-'+idx);
+        const val = (inp.value||'').trim().toLowerCase();
+        const correct = qa[idx].a.toLowerCase();
+        if(val === correct){
+          // sucesso
+          progress = Math.max(progress, idx+2);
+          localStorage.setItem('pinguim_progress', progress);
+          // anima e vai para proxima
+          inp.value='';
+          e.target.textContent='Correto ✓';
+          setTimeout(()=>{
+            if(idx+2>qa.length) showStage(qa.length+1);
+            else showStage(idx+2);
+          },600);
+        } else {
+          // erro: shake e dica curta
+          const parent = inp.parentElement;
+          parent.classList.add('shake');
+          status.textContent = 'Resposta incorreta. Reflita e tente outra vez.';
+          setTimeout(()=>parent.classList.remove('shake'),650);
+        }
+      }
+    });
+
+    // Se quiser resetar (dev)
+    window.resetPinguim = ()=>{localStorage.removeItem('pinguim_progress');progress=0;showStage(0);}
+
+    // Ao carregar, mostra intro ou progresso
+    if(progress>0 && progress<=qa.length) showStage(progress); else showStage(0);
+  function resetGame() {
+    currentQuestion = 0;
+    document.getElementById('final').style.display = 'none';
+    document.getElementById('question-container').style.display = 'block';
+    showQuestion();
+}
+</script></body>
+</html>
